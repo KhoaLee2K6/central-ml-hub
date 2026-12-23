@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.full_name }} — Central ML Applications Hub</title>
+  <meta name="description" content="Trang ứng dụng trung tâm giới thiệu bản thân và kết nối 4 dự án Học Máy độc lập triển khai trực tuyến trên Render: Iris Classification, Breast Cancer SVM, Air Quality Forecast và MovieMatch." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134e8e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='26'%3EML%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" id="brandLink">
+        <span class="brand-mark">{{ initials }}</span>
+        <span>ML Applications Hub</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#about">Giới thiệu</a>
+        <a href="#projects">4 Dự án ML</a>
+        <a href="#architecture">Kiến trúc</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btnCheckStatus" type="button" class="btn">
+          Kiểm tra trạng thái
+        </button>
+        <button id="btnWakeAll" type="button" class="btn btn-primary">
+          Đánh thức 4 dịch vụ
+        </button>
+        <button id="btnThemeToggle" type="button" class="btn btn-ghost" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển chế độ Sáng / Tối">
+          Chế độ tối
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero & Personal Introduction -->
+    <section id="about" class="hero-grid">
+      <div>
+        <p class="eyebrow">Ứng dụng Trung tâm · Học Máy &amp; Triển khai AI</p>
+        <h1 class="hero-title">{{ profile.full_name }}</h1>
+        <p class="hero-lead">{{ profile.headline }}</p>
+        <p class="hero-bio">{{ profile.bio }}</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Khám phá 4 Dự án (DA1–DA4)</a>
+          <a href="#architecture" class="btn">Tổng quan Kiến trúc</a>
+          <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">API Trung tâm (/docs) ↗</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Tóm tắt hồ sơ tác giả">
+        <div class="profile-head">
+          <div class="avatar-monogram">{{ initials }}</div>
+          <div>
+            <div class="profile-name">{{ profile.full_name }}</div>
+            <div class="profile-meta mono">MSSV: {{ profile.student_id }}</div>
+            <div class="profile-meta">{{ profile.department }}</div>
+            <div class="profile-meta">{{ profile.university }}</div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-val">04</div>
+            <div class="stat-lbl">Dự án Live</div>
+          </div>
+          <div>
+            <div class="stat-val">04</div>
+            <div class="stat-lbl">Bài toán ML</div>
+          </div>
+          <div>
+            <div class="stat-val" id="onlineStat">—/4</div>
+            <div class="stat-lbl">Đang hoạt động</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="skill-heading">Công nghệ &amp; Chuyên môn</div>
+          <div class="tag-list">
+            {% for skill in profile.skills %}
+              <span class="tag">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4 Projects Showcase -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Danh mục triển khai trực tuyến</p>
+          <h2 class="section-title">4 Dự án Học Máy Độc lập (DA1 – DA4)</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo nhóm bài toán">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-selected="true">Tất cả (4)</button>
+          <button type="button" class="filter-btn" data-filter="classification" aria-selected="false">Phân loại (2)</button>
+          <button type="button" class="filter-btn" data-filter="timeseries" aria-selected="false">Chuỗi thời gian (1)</button>
+          <button type="button" class="filter-btn" data-filter="recsys" aria-selected="false">Hệ gợi ý (1)</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="projects-grid">
+        {% for p in projects %}
+        <article class="project-card" data-project-id="{{ p.id }}" data-category="{{ p.category }}">
+          <div>
+            <div class="project-top">
+              <div>
+                <span class="project-code">{{ p.code }}</span>
+                <span class="project-cat">· {{ p.category_label }}</span>
+              </div>
+              <span class="status-pill" id="status-{{ p.id }}">
+                <span class="status-dot"></span>
+                <span class="status-text">Sẵn sàng</span>
+              </span>
+            </div>
+
+            <h3 class="project-title">{{ p.title }}</h3>
+            <p class="project-subtitle">{{ p.subtitle }}</p>
+            <p class="project-summary">{{ p.summary }}</p>
+
+            <div class="tag-list">
+              {% for tag in p.tags %}
+                <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="project-foot">
+            <div class="project-url" title="{{ p.url }}">{{ p.url }}</div>
+            <div class="project-actions">
+              <a href="{{ p.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Mở ứng dụng ↗
+              </a>
+              <button type="button" class="btn" data-open-detail="{{ p.id }}">
+                Chi tiết
+              </button>
+              <button type="button" class="btn btn-ghost" data-wake-one="{{ p.id }}" title="Đánh thức dịch vụ Render Free">
+                Đánh thức
+              </button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Architecture & Summary Comparison -->
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Thiết kế hướng mô-đun</p>
+          <h2 class="section-title">Kiến trúc Kết nối &amp; Đối chiếu 4 Hệ thống</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tiers-grid">
+          <div class="tier-box">
+            <div class="tier-label">01 · CỔNG TRUNG TÂM</div>
+            <h3>FastAPI Central Gateway</h3>
+            <p>Giới thiệu hồ sơ cá nhân từ <code class="mono">profile.json</code>, tổng hợp liên kết và kiểm tra trạng thái song song phía máy chủ qua <code class="mono">/api/status</code>.</p>
+          </div>
+          <div class="tier-box">
+            <div class="tier-label">02 · MÔ-ĐUN ĐỘC LẬP</div>
+            <h3>4 Dịch vụ ML Tách biệt</h3>
+            <p>Mỗi dự án (DA1–DA4) tự quản lý pipeline huấn luyện, artifact mô hình và API suy luận riêng — bảo trì hoặc nâng cấp độc lập.</p>
+          </div>
+          <div class="tier-box">
+            <div class="tier-label">03 · VẬN HÀNH ĐÁM MÂY</div>
+            <h3>Render Cloud &amp; Pre-Wake</h3>
+            <p>Hỗ trợ gửi yêu cầu đánh thức đồng loạt 4 dịch vụ Render Free trước khi trình diễn để loại bỏ thời gian chờ khởi động nguội.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dự án</th>
+                <th>Nhóm bài toán</th>
+                <th>Mô hình / Thuật toán</th>
+                <th>Tập dữ liệu</th>
+                <th>Truy cập</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in projects %}
+              <tr>
+                <td><strong>{{ p.code }}</strong> · {{ p.title }}</td>
+                <td>{{ p.category_label }}</td>
+                <td>{{ p.algorithm }}</td>
+                <td>{{ p.dataset }}</td>
+                <td><a class="link-inline" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">Mở Live ↗</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-banner">
+      <div>
+        <h2>Thông tin liên hệ &amp; Mã nguồn</h2>
+        <p>{{ profile.full_name }} · {{ profile.university }} ({{ profile.location }})</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="mailto:{{ profile.email }}">Email: {{ profile.email }}</a>
+        <a class="btn btn-primary" href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© {{ profile.year }} {{ profile.full_name }} · Central ML Applications Hub</div>
+      <div>Kết nối 4 dịch vụ Học Máy độc lập trên Render</div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="modalCode" class="project-code">DA1</div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button id="btnCloseModal" type="button" class="btn btn-ghost">Đóng</button>
+      </div>
+
+      <p id="modalSummary" class="project-summary"></p>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <strong>Thuật toán &amp; Dữ liệu</strong>
+          <div id="modalAlgo"></div>
+        </div>
+        <div class="detail-box">
+          <strong>Đầu vào → Đầu ra</strong>
+          <div id="modalIO"></div>
+        </div>
+      </div>
+
+      <strong style="font-size:13px">Điểm nổi bật kỹ thuật</strong>
+      <ul id="modalHighlights" class="detail-list"></ul>
+
+      <div class="project-url" id="modalUrl" style="margin-bottom:14px"></div>
+
+      <div class="project-actions">
+        <a id="modalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở ứng dụng trực tiếp ↗</a>
+        <a id="modalDocsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn">Swagger API (/docs) ↗</a>
+        <button id="modalCopyBtn" type="button" class="btn btn-ghost">Sao chép link</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.__PROJECTS__ = {{ projects_json | safe }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

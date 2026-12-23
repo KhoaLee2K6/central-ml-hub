@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: central-ml-hub
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DA1_URL
+        value: https://iris-fastapi-1-ihz8.onrender.com
+      - key: DA2_URL
+        value: https://breast-cancer-1-wcxr.onrender.com
+      - key: DA3_URL
+        value: https://air-forecast.onrender.com
+      - key: DA4_URL
+        value: https://movie-match-w4o0.onrender.com

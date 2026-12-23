@@ -1,0 +1,22 @@
+{
+  "full_name": "Họ và Tên Sinh Viên",
+  "student_id": "[Điền MSSV]",
+  "university": "Trường Đại học [Tên trường của bạn]",
+  "department": "Khoa Công nghệ Thông tin · Khoa học Dữ liệu & Học Máy",
+  "headline": "Sinh viên Công nghệ Thông tin tập trung vào Học Máy ứng dụng, xử lý dữ liệu và triển khai API mô hình lên nền tảng đám mây.",
+  "bio": "Đây là trang web ứng dụng trung tâm giới thiệu hồ sơ học tập và kết nối trực tiếp 4 dự án Học Máy độc lập (DA1–DA4). Mỗi dự án giải quyết một nhóm bài toán thực tế khác nhau — từ phân loại đa lớp, hỗ trợ chẩn đoán y khoa, dự báo chuỗi thời gian thực đến hệ thống gợi ý — được đóng gói và triển khai tách biệt trên Render Cloud.",
+  "location": "Việt Nam",
+  "year": "2026",
+  "email": "your.email@example.com",
+  "github_url": "https://github.com/KhoaLee2K6",
+  "skills": [
+    "Python",
+    "FastAPI",
+    "Scikit-Learn",
+    "Random Forest & Ensemble",
+    "Support Vector Machine",
+    "Pandas & NumPy",
+    "Collaborative Filtering",
+    "Render Cloud"
+  ]
+}
